@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUTO-BOUNTY v2.0 | Advanced Hacking Engine</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div id="app">
+        <aside>
+            <div class="logo">AUTO-BOUNTY.RX</div>
+            <nav>
+                <div class="nav-item active"><i class="fas fa-terminal"></i> Terminal View</div>
+                <div class="nav-item" onclick="showReport()"><i class="fas fa-file-alt"></i> View Bug Report</div>
+                <div class="nav-item"><i class="fas fa-bug"></i> Nuclei Findings</div>
+                <div class="nav-item"><i class="fas fa-cog"></i> Settings</div>
+            </nav>
+        </aside>
+
+        <header>
+            <div class="engine-status">SYSTEM STATUS: <span class="success">ONLINE</span></div>
+            <div class="target-input-group">
+                <input type="text" id="target-url" placeholder="https://example.com">
+                <button class="btn-start" onclick="runAutoEngine()">START AUTO-SCAN</button>
+                <button id="download-btn" class="btn-start" style="background: var(--neon-blue); display: none;"
+                    onclick="downloadFullReport()">
+                    <i class="fas fa-download"></i> EXPORT
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Scope Control -->
+            <div class="scope-container">
+                <div class="scope-box in-scope">
+                    <h4><i class="fas fa-check-circle"></i> IN-SCOPE (Allowed)</h4>
+                    <textarea id="in-scope-list" placeholder="*.example.com">*.example.com</textarea>
+                </div>
+                <div class="scope-box out-scope">
+                    <h4><i class="fas fa-times-circle"></i> OUT-OF-SCOPE (Restricted)</h4>
+                    <textarea id="out-scope-list" placeholder="payment.example.com">payment.example.com</textarea>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <h3><i class="fas fa-search"></i> SUBFINDER</h3>
+                <div id="subfinder-log" class="terminal-box"></div>
+            </div>
+            <div class="tool-card">
+                <h3><i class="fas fa-network-wired"></i> HTTPX</h3>
+                <div id="httpx-log" class="terminal-box"></div>
+            </div>
+            <div class="tool-card">
+                <h3><i class="fas fa-history"></i> WAYBACKURLS</h3>
+                <div id="wayback-log" class="terminal-box"></div>
+            </div>
+            <div class="tool-card">
+                <h3><i class="fas fa-radiation"></i> NUCLEI</h3>
+                <div id="nuclei-log" class="terminal-box"></div>
+            </div>
+            <div class="tool-card" style="grid-column: span 2;">
+                <h3><i class="fas fa-shield-alt"></i> BURP SUITE PROXY / TRAFFIC</h3>
+                <div id="burp-log" class="terminal-box"></div>
+            </div>
+        </main>
+
+        <footer>
+            <div style="color: #444; margin-bottom: 5px;">GLOBAL SYSTEM LOGS:</div>
+            <div id="global-logs"></div>
+        </footer>
+    </div>
+
+    <!-- BUG REPORT MODAL (HackerOne Style) -->
+    <div id="report-modal">
+        <div class="modal-header">
+            <h2 style="margin:0; color: var(--neon-green);">BUG REPORT PREVIEW (HackerOne Mode)</h2>
+            <div class="modal-close" onclick="closeReport()">&times;</div>
+        </div>
+
+        <div class="report-section">
+            <span class="report-label">Summary Title</span>
+            <div class="report-value" id="rep-title">Loading finding...</div>
+        </div>
+
+        <div class="report-section" style="display: flex; gap: 40px;">
+            <div>
+                <span class="report-label">Target</span>
+                <div class="report-value" id="rep-target">---</div>
+            </div>
+            <div>
+                <span class="report-label">Technical Severity</span>
+                <span id="rep-sev" class="severity-badge sev-critical">CRITICAL (VRT)</span>
+            </div>
+        </div>
+
+        <div class="report-section">
+            <span class="report-label">Vulnerability Details</span>
+            <div class="report-value">
+                <strong>URL/Location:</strong> <span id="rep-loc">---</span><br><br>
+                <strong>Description:</strong><br>
+                <div id="rep-desc">Waiting for scanner analysis...</div>
+            </div>
+        </div>
+
+        <div class="report-section">
+            <span class="report-label">Evidence / Attachments</span>
+            <div class="screenshot-preview">
+                <div class="screenshot-label"><i class="fas fa-camera"></i> VULNERABILITY_PROOF.PNG</div>
+            </div>
+            <p style="color: #00ff41; font-size: 0.8rem; margin-top: 10px;">[+] Automated Proof-of-Concept generated and
+                attached.</p>
+        </div>
+
+        <div style="text-align: right;">
+            <button class="btn-start" onclick="downloadFullReport()">DOWNLOAD OFFICIAL REPORT</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
